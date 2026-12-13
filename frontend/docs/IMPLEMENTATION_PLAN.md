@@ -4,11 +4,10 @@ Start with one gear screen that reads from the existing API. The React, TypeScri
 
 ## Phase 1 — Render a gear list
 
-From `frontend/`, run `npm ci` and `npm run dev`. Sketch the populated and empty screens and write down which fields each needs. Replace the starter screen with a **Gear** heading and a list built from local objects. Show each item's name and category and use its ID as the React key. [App.tsx](../src/App.tsx)
+From `frontend/`, run `npm ci` and `npm run dev`, then open `/gear`. The page shows a **Gear** heading and a list built from local objects. Each row displays the item's name and category and uses its ID as the React key. [GearPage.tsx](../src/pages/GearPage.tsx)
 
-- [ ] Two items with the same name and different IDs both render.
-- [ ] An empty array produces a helpful empty state, and the screen fits a phone.
-- [ ] Run `npm run lint` and `npm run build`, then make a focused commit. This is a good stopping point for the first session.
+- [x] Two items with the same name and different IDs both render.
+- [x] An empty array shows “Your gear list is empty.” The screen fits a 320 px browser viewport without horizontal scrolling.
 
 ## Phase 2 — Read from the API
 
