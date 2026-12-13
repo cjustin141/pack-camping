@@ -1,4 +1,6 @@
 ﻿import { NavLink, Outlet } from 'react-router'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 
 const navigation = [
   { to: '/trips', label: 'Trips' },
@@ -14,21 +16,22 @@ export default function AppLayout() {
         <p className="mb-4 text-lg font-bold text-green-950">Pack Camping</p>
         <nav aria-label="Main navigation" className="flex flex-wrap gap-1 md:flex-col">
           {navigation.map(({ to, label }) => (
-            <NavLink
+            <Button
               key={to}
-              to={to}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 aria-[current=page]:bg-green-100 aria-[current=page]:text-green-950"
+              asChild
+              variant="ghost"
+              className="h-9 justify-start px-3 text-muted-foreground aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
             >
-              {label}
-            </NavLink>
+              <NavLink to={to}>{label}</NavLink>
+            </Button>
           ))}
         </nav>
       </header>
 
       <main className="mx-auto w-full max-w-5xl p-4 sm:p-8">
-        <div className="rounded-xl border border-stone-200 bg-white p-5 sm:p-8">
+        <Card className="block p-5 text-base sm:p-8">
           <Outlet />
-        </div>
+        </Card>
       </main>
     </div>
   )

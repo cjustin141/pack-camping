@@ -1,4 +1,23 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { createGear, deleteGear, updateGear, type GearItem } from '../api/gear'
 
 export type GearAction =
@@ -10,28 +29,18 @@ type GearDialogProps = {
   onSaved: (item: GearItem) => void
   onDeleted: (id: number) => void
   onClose: () => void
+  onCloseAutoFocus: (event: Event) => void
 }
 
-const inputClass = 'mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 focus-visible:outline-2 focus-visible:outline-green-800'
-const titles = { create: 'Add gear', edit: 'Edit gear', delete: 'Delete gear' }
-
-export default function GearDialog({ action, onSaved, onDeleted, onClose }: GearDialogProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+export default function GearDialog({ action, onSaved, onDeleted, onClose, onCloseAutoFocus }: GearDialogProps) {
   const savingRef = useRef(false)
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState('')
   const isDelete = action.type === 'delete'
   const existingItem = action.type === 'create' ? undefined : action.item
 
-  useEffect(() => {
-    const dialog = dialogRef.current
-    dialog?.showModal()
-    return () => dialog?.close()
-  }, [])
-
-  function close() {
-    dialogRef.current?.close()
-    onClose()
+  function handleOpenChange(open: boolean) {
+    if (!open && !savingRef.current) onClose()
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -54,18 +63,16 @@ export default function GearDialog({ action, onSaved, onDeleted, onClose }: Gear
     try {
       if (action.type === 'delete') {
         await deleteGear(action.item.id)
-        close()
         onDeleted(action.item.id)
       } else if (action.type === 'edit') {
         const item = { ...action.item, name, category }
         await updateGear(item)
         onSaved(item)
-        close()
       } else {
         const item = await createGear({ ownerId: 0, name, category })
         onSaved(item)
-        close()
       }
+      onClose()
     } catch {
       setError(isDelete ? 'Couldn’t delete your gear. Try again.' : 'Couldn’t save your gear. Try again.')
     } finally {
@@ -74,66 +81,67 @@ export default function GearDialog({ action, onSaved, onDeleted, onClose }: Gear
     }
   }
 
+  const errorMessage = error && <p role="alert" className="text-sm text-destructive">{error}</p>
+
+  if (action.type === 'delete') {
+    return (
+      <AlertDialog open onOpenChange={handleOpenChange}>
+        <AlertDialogContent
+          onCloseAutoFocus={onCloseAutoFocus}
+          className="max-h-[calc(100%-2rem)] overflow-y-auto sm:max-w-sm"
+        >
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete gear</AlertDialogTitle>
+            <AlertDialogDescription className="wrap-anywhere">
+              Delete <strong>{action.item.name}</strong> from your gear list?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <form onSubmit={submit} className="grid gap-4">
+            {errorMessage}
+            <AlertDialogFooter>
+              <AlertDialogCancel type="button" disabled={isSaving}>Cancel</AlertDialogCancel>
+              <Button type="submit" variant="destructive" disabled={isSaving}>
+                {isSaving ? 'Deleting…' : 'Delete gear'}
+              </Button>
+            </AlertDialogFooter>
+          </form>
+        </AlertDialogContent>
+      </AlertDialog>
+    )
+  }
+
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="gear-dialog-title"
-      aria-describedby={isDelete ? 'delete-gear-description' : undefined}
-      className="m-auto max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-xl bg-white p-5 text-stone-900 shadow-xl backdrop:bg-stone-950/50 sm:p-6"
-      onCancel={(event) => {
-        event.preventDefault()
-        if (!savingRef.current) close()
-      }}
-    >
-      <h2 id="gear-dialog-title" className="mb-4 text-xl font-bold text-green-950">
-        {titles[action.type]}
-      </h2>
-      <form onSubmit={submit}>
-        {isDelete ? (
-          <p id="delete-gear-description" className="wrap-anywhere">
-            Delete <strong>{action.item.name}</strong> from your gear list?
-          </p>
-        ) : (
-          <fieldset disabled={isSaving} className="space-y-4">
-            <label className="block text-sm font-medium">
-              Name
-              <input name="name" type="text" required defaultValue={existingItem?.name} className={inputClass} />
-            </label>
-            <label className="block text-sm font-medium">
-              Category
-              <input name="category" type="text" required defaultValue={existingItem?.category} className={inputClass} />
-            </label>
+    <Dialog open onOpenChange={handleOpenChange}>
+      <DialogContent
+        aria-describedby={undefined}
+        showCloseButton={false}
+        onCloseAutoFocus={onCloseAutoFocus}
+        onInteractOutside={(event) => event.preventDefault()}
+        className="max-h-[calc(100%-2rem)] overflow-y-auto sm:max-w-sm"
+      >
+        <DialogHeader>
+          <DialogTitle>{action.type === 'create' ? 'Add gear' : 'Edit gear'}</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={submit} className="grid gap-4">
+          <fieldset disabled={isSaving} className="grid gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="gear-name">Name</Label>
+              <Input id="gear-name" name="name" type="text" required defaultValue={existingItem?.name} />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="gear-category">Category</Label>
+              <Input id="gear-category" name="category" type="text" required defaultValue={existingItem?.category} />
+            </div>
           </fieldset>
-        )}
-        {error && <p role="alert" className="mt-4 text-sm text-red-800">{error}</p>}
-        <div className="mt-6 flex flex-wrap justify-end gap-2">
-          <button
-            type="button"
-            onClick={close}
-            disabled={isSaving}
-            className="rounded-lg border border-stone-300 px-4 py-2 font-medium hover:bg-stone-100 disabled:opacity-60"
-          >
-            Cancel
-          </button>
-          {isDelete ? (
-            <button
-              type="submit"
-              disabled={isSaving}
-              className="rounded-lg bg-red-700 px-4 py-2 font-medium text-white hover:bg-red-800 disabled:opacity-60"
-            >
-              {isSaving ? 'Deleting…' : 'Delete gear'}
-            </button>
-          ) : (
-            <button
-              type="submit"
-              disabled={isSaving}
-              className="rounded-lg bg-green-800 px-4 py-2 font-medium text-white hover:bg-green-900 disabled:opacity-60"
-            >
-              {isSaving ? 'Saving…' : 'Save gear'}
-            </button>
-          )}
-        </div>
-      </form>
-    </dialog>
+          {errorMessage}
+          <DialogFooter>
+            <Button type="button" variant="outline" disabled={isSaving} onClick={onClose}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={isSaving}>{isSaving ? 'Saving…' : 'Save gear'}</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   )
 }

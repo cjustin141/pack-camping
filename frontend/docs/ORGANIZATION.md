@@ -10,6 +10,7 @@ src/
   App.tsx          # Defines the routes
   AppLayout.tsx    # Renders navigation and the active page
   index.css        # Imports Tailwind and defines global styles
+  components/ui/  # Shared shadcn/ui components
   api/
     client.ts     # Handles HTTP requests and JSON responses
     gear.ts       # Defines the gear API calls and response type
@@ -30,7 +31,7 @@ Add API functions and response types to a resource module under `api/`, such as 
 ## When to add shared folders
 
 - Add `features/` when a workflow spans pages. For example, Gear and Trips might share a catalog picker and its data-loading code.
-- Add `components/` when multiple pages use the same UI component, such as a dialog or form field.
+- Use `components/ui/` for shadcn/ui components. Add them from `frontend/` with `npx shadcn add <component>`. Keep page-specific forms and behavior with their page.
 - Consider `domains/` when substantial frontend business logic needs to be used independently of the pages.
 
 See the [frontend implementation plan](IMPLEMENTATION_PLAN.md) for the build phases and checkpoints.

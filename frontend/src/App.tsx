@@ -1,4 +1,5 @@
 ﻿import { Link, Navigate, Route, Routes } from 'react-router'
+import { Button } from '@/components/ui/button'
 import AppLayout from './AppLayout'
 import GearPage from './pages/GearPage'
 
@@ -16,9 +17,9 @@ function App() {
           element={
             <>
               <h1>Page not found</h1>
-              <Link className="mt-4 inline-block text-green-800 underline" to="/trips">
-                Back to trips
-              </Link>
+              <Button asChild variant="link" className="mt-4 px-0">
+                <Link to="/trips">Back to trips</Link>
+              </Button>
             </>
           }
         />

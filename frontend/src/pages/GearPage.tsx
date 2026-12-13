@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
 import { getGear, type GearItem } from '../api/gear'
 import GearDialog, { type GearAction } from './GearDialog'
 
@@ -9,7 +11,7 @@ type GearLoadState =
 
 type GearListProps = {
   items: GearItem[]
-  onAction: (action: GearAction) => void
+  onAction: (action: GearAction, trigger: HTMLButtonElement) => void
 }
 
 function GearList({ items, onAction }: GearListProps) {
@@ -33,22 +35,26 @@ function GearList({ items, onAction }: GearListProps) {
             <p className="text-sm text-stone-600">{item.category}</p>
           </div>
           <div className="flex shrink-0 gap-1 sm:gap-2">
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               aria-label={`Edit ${item.name}`}
-              onClick={() => onAction({ type: 'edit', item })}
-              className="rounded-lg px-2 py-2 text-sm font-medium text-green-800 hover:bg-green-50 focus-visible:outline-2 focus-visible:outline-green-800 sm:px-3"
+              onClick={(event) => onAction({ type: 'edit', item }, event.currentTarget)}
+              className="text-primary hover:text-primary"
             >
               Edit
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               aria-label={`Delete ${item.name}`}
-              onClick={() => onAction({ type: 'delete', item })}
-              className="rounded-lg px-2 py-2 text-sm font-medium text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-700 sm:px-3"
+              onClick={(event) => onAction({ type: 'delete', item }, event.currentTarget)}
+              className="text-destructive hover:text-destructive"
             >
               Delete
-            </button>
+            </Button>
           </div>
         </li>
       ))}
@@ -61,6 +67,7 @@ export default function GearPage() {
   const [attempt, setAttempt] = useState(0)
   const [action, setAction] = useState<GearAction | null>(null)
   const addButtonRef = useRef<HTMLButtonElement>(null)
+  const dialogTriggerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -85,6 +92,16 @@ export default function GearPage() {
     setAttempt((previous) => previous + 1)
   }
 
+  function openDialog(nextAction: GearAction, trigger: HTMLButtonElement) {
+    dialogTriggerRef.current = trigger
+    setAction(nextAction)
+  }
+
+  function restoreDialogFocus(event: Event) {
+    event.preventDefault()
+    dialogTriggerRef.current?.focus()
+  }
+
   function saveItem(item: GearItem) {
     setState((previous) => {
       if (previous.status !== 'ready') return previous
@@ -100,7 +117,7 @@ export default function GearPage() {
     setState((previous) => previous.status === 'ready'
       ? { status: 'ready', items: previous.items.filter((item) => item.id !== id) }
       : previous)
-    addButtonRef.current?.focus()
+    dialogTriggerRef.current = addButtonRef.current
   }
 
   return (
@@ -108,36 +125,34 @@ export default function GearPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1>Gear</h1>
         {state.status === 'ready' && (
-          <button
+          <Button
             ref={addButtonRef}
             type="button"
-            onClick={() => setAction({ type: 'create' })}
-            className="rounded-lg bg-green-800 px-4 py-2 font-medium text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+            onClick={(event) => openDialog({ type: 'create' }, event.currentTarget)}
           >
             Add gear
-          </button>
+          </Button>
         )}
       </div>
       {state.status === 'loading' && <p role="status">Loading gear…</p>}
       {state.status === 'error' && (
-        <div className="rounded-xl border border-stone-300 px-5 py-4">
-          <p role="alert">Couldn’t load your gear. Try again in a moment.</p>
-          <button
-            type="button"
-            onClick={retry}
-            className="mt-3 rounded-lg bg-green-800 px-4 py-2 font-medium text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
-          >
-            Retry
-          </button>
-        </div>
+        <Alert>
+          <AlertDescription>
+            <p>Couldn’t load your gear. Try again in a moment.</p>
+            <Button type="button" onClick={retry} className="mt-2">
+              Retry
+            </Button>
+          </AlertDescription>
+        </Alert>
       )}
-      {state.status === 'ready' && <GearList items={state.items} onAction={setAction} />}
+      {state.status === 'ready' && <GearList items={state.items} onAction={openDialog} />}
       {action && (
         <GearDialog
           action={action}
           onSaved={saveItem}
           onDeleted={removeItem}
           onClose={() => setAction(null)}
+          onCloseAutoFocus={restoreDialogFocus}
         />
       )}
     </>
