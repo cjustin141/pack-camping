@@ -1,4 +1,4 @@
-async function requestJson<T>(path: string, options: RequestInit): Promise<T> {
+async function request(path: string, options: RequestInit): Promise<Response> {
   const headers = new Headers(options.headers)
   headers.set('Accept', 'application/json')
 
@@ -11,17 +11,31 @@ async function requestJson<T>(path: string, options: RequestInit): Promise<T> {
     throw new Error(`${options.method} ${path} failed with HTTP ${response.status}`)
   }
 
+  return response
+}
+
+export async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await request(path, { method: 'GET', signal })
   return response.json()
 }
 
-export function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
-  return requestJson<T>(path, { method: 'GET', signal })
-}
-
-export function postJson<T>(path: string, body: object): Promise<T> {
-  return requestJson<T>(path, {
-    method: 'POST',
+function sendJson(path: string, method: 'POST' | 'PUT', body: object): Promise<Response> {
+  return request(path, {
+    method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
+}
+
+export async function postJson<T>(path: string, body: object): Promise<T> {
+  const response = await sendJson(path, 'POST', body)
+  return response.json()
+}
+
+export async function putJson(path: string, body: object): Promise<void> {
+  await sendJson(path, 'PUT', body)
+}
+
+export async function deleteResource(path: string): Promise<void> {
+  await request(path, { method: 'DELETE' })
 }

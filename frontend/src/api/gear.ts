@@ -1,4 +1,4 @@
-import { getJson, postJson } from './client'
+import { deleteResource, getJson, postJson, putJson } from './client'
 
 export type GearItem = {
   id: number
@@ -13,4 +13,12 @@ export function getGear(signal: AbortSignal): Promise<GearItem[]> {
 
 export function createGear(gear: Omit<GearItem, 'id'>): Promise<GearItem> {
   return postJson<GearItem>('/api/gear', gear)
+}
+
+export function updateGear(gear: GearItem): Promise<void> {
+  return putJson(`/api/gear/${gear.id}`, gear)
+}
+
+export function deleteGear(id: number): Promise<void> {
+  return deleteResource(`/api/gear/${id}`)
 }

@@ -22,12 +22,12 @@ To run locally, configure the backend to use a migrated PostgreSQL database. Sta
 
 The **Add gear** dialog sends the name, category, and a temporary `ownerId` of `0` to `POST /api/gear`. The API saves the supplied owner ID, PostgreSQL generates the item ID, and the API returns `201 Created` with the saved item and its URL. The page adds the returned item to the list and closes the dialog.
 
-For edit and delete, use the existing item ID in the URL. Successful updates and deletes return `204 No Content`.
+Each gear row has **Edit** and **Delete** actions. Edit opens the form with the current name and category, and Delete asks for confirmation. Both requests use the existing item ID in the URL and return `204 No Content` on success. The list updates after the request succeeds.
 
 - [x] Create an item and verify it appears immediately and after refreshing.
 - [x] A failed create preserves form input. A second submission while saving sends no extra request.
-- [ ] Rename an item and refresh to verify the edit persisted.
-- [ ] Delete an item and refresh to verify it was removed.
+- [x] Rename an item and refresh to verify the edit persisted.
+- [x] Delete an item and refresh to verify it was removed.
 
 ## Phase 4 — Complete the first trip flow
 
