@@ -10,6 +10,9 @@ src/
   App.tsx          # Defines the routes
   AppLayout.tsx    # Renders navigation and the active page
   index.css        # Imports Tailwind and defines global styles
+  api/
+    client.ts     # Handles HTTP requests and JSON responses
+    gear.ts       # Defines the gear API calls and response type
   pages/
     GearPage.tsx   # Renders the Gear route
 ```
@@ -18,7 +21,11 @@ Trips, Friends, and Settings currently have placeholder content in `App.tsx`. Gi
 
 ## Growing a page
 
-Start with the gear list in `GearPage.tsx`. Once Gear has several related files, such as a list, a form, and API calls, move them alongside the page into `pages/gear/`. Use the same approach for the other pages as needed.
+Keep page-specific UI in `pages/`. Once Gear has several related UI files, such as a list and a form, move them alongside the page into `pages/gear/`. Use the same approach for the other pages as needed.
+
+## Calling the API
+
+Add API functions and response types to a resource module under `api/`, such as `api/gear.ts`. Use `api/client.ts` for shared HTTP and JSON handling. Pages call the resource functions and manage loading, empty, and error states.
 
 ## When to add shared folders
 

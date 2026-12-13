@@ -1,16 +1,10 @@
-﻿type GearItem = {
-  id: number
-  name: string
-  category: string
-}
+import { useEffect, useState } from 'react'
+import { getGear, type GearItem } from '../api/gear'
 
-const sampleGear: GearItem[] = [
-  { id: 1, name: 'Two-person tent', category: 'Shelter' },
-  { id: 2, name: 'Sleeping bag', category: 'Sleep system' },
-  { id: 3, name: 'Camp stove', category: 'Cooking' },
-  { id: 4, name: 'Headlamp', category: 'Lighting' },
-  { id: 5, name: 'Headlamp', category: 'Lighting' },
-]
+type GearLoadState =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; items: GearItem[] }
 
 function GearList({ items }: { items: GearItem[] }) {
   if (items.length === 0) {
@@ -37,10 +31,49 @@ function GearList({ items }: { items: GearItem[] }) {
 }
 
 export default function GearPage() {
+  const [state, setState] = useState<GearLoadState>({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    getGear(controller.signal)
+      .then((items) => {
+        if (!controller.signal.aborted) {
+          setState({ status: 'ready', items })
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setState({ status: 'error' })
+        }
+      })
+
+    return () => controller.abort()
+  }, [attempt])
+
+  function retry() {
+    setState({ status: 'loading' })
+    setAttempt((previous) => previous + 1)
+  }
+
   return (
     <>
       <h1 className="mb-6">Gear</h1>
-      <GearList items={sampleGear} />
+      {state.status === 'loading' && <p role="status">Loading gear…</p>}
+      {state.status === 'error' && (
+        <div className="rounded-xl border border-stone-300 px-5 py-4">
+          <p role="alert">Couldn’t load your gear. Try again in a moment.</p>
+          <button
+            type="button"
+            onClick={retry}
+            className="mt-3 rounded-lg bg-green-800 px-4 py-2 font-medium text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+      {state.status === 'ready' && <GearList items={state.items} />}
     </>
   )
 }

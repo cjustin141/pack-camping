@@ -4,17 +4,19 @@ Start with one gear screen that reads from the existing API. The React, TypeScri
 
 ## Phase 1 — Render a gear list
 
-From `frontend/`, run `npm ci` and `npm run dev`, then open `/gear`. The page shows a **Gear** heading and a list built from local objects. Each row displays the item's name and category and uses its ID as the React key. [GearPage.tsx](../src/pages/GearPage.tsx)
+Phase 1 built the **Gear** page using local sample objects. Each row displays the item's name and category and uses its ID as the React key. [GearPage.tsx](../src/pages/GearPage.tsx)
 
 - [x] Two items with the same name and different IDs both render.
 - [x] An empty array shows “Your gear list is empty.” The screen fits a 320 px browser viewport without horizontal scrolling.
 
 ## Phase 2 — Read from the API
 
-Connect the same screen to `GET /api/gear`. Configure Vite to proxy `/api` to the local backend so the component can use a relative URL. Add loading, failure, and retry states.
+The Gear page calls `getGear` from the API service and renders loading, empty, and error states. The service requests `GET /api/gear` through the shared JSON client. Vite proxies `/api` to the local backend on port 5214. [Gear API](../src/api/gear.ts) · [Vite config](../vite.config.ts)
 
-- [ ] A saved item appears after refreshing the page.
-- [ ] Stopping the API produces an error. After restarting it, Retry restores the list.
+To run locally, configure the backend to use a migrated PostgreSQL database. Start it from the repo root with `dotnet run --project backend/PackApi --launch-profile http`. Run `npm run dev` from `frontend/` and open `/gear`.
+
+- [x] A saved item appears after refreshing the page.
+- [x] Stopping the API produces an error. After restarting it, Retry restores the list.
 
 ## Phase 3 — Create and edit gear
 
