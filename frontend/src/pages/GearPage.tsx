@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getGear, type GearItem } from '../api/gear'
+import CreateGearDialog from './CreateGearDialog'
 
 type GearLoadState =
   | { status: 'loading' }
@@ -33,6 +34,7 @@ function GearList({ items }: { items: GearItem[] }) {
 export default function GearPage() {
   const [state, setState] = useState<GearLoadState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
+  const [isCreateOpen, setIsCreateOpen] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -57,9 +59,26 @@ export default function GearPage() {
     setAttempt((previous) => previous + 1)
   }
 
+  function addItem(item: GearItem) {
+    setState((previous) => previous.status === 'ready'
+      ? { status: 'ready', items: [...previous.items, item] }
+      : previous)
+  }
+
   return (
     <>
-      <h1 className="mb-6">Gear</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1>Gear</h1>
+        {state.status === 'ready' && (
+          <button
+            type="button"
+            onClick={() => setIsCreateOpen(true)}
+            className="rounded-lg bg-green-800 px-4 py-2 font-medium text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+          >
+            Add gear
+          </button>
+        )}
+      </div>
       {state.status === 'loading' && <p role="status">Loading gear…</p>}
       {state.status === 'error' && (
         <div className="rounded-xl border border-stone-300 px-5 py-4">
@@ -74,6 +93,9 @@ export default function GearPage() {
         </div>
       )}
       {state.status === 'ready' && <GearList items={state.items} />}
+      {isCreateOpen && (
+        <CreateGearDialog onCreated={addItem} onClose={() => setIsCreateOpen(false)} />
+      )}
     </>
   )
 }
