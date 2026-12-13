@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using PackApi.Services;
-using PackApi.DTOs;
 using PackApi.DTOs.Gear;
 
 namespace PackApi.Controllers
@@ -38,7 +37,7 @@ namespace PackApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Add(GearRequest gearRequest)
+        public async Task<IActionResult> Add(CreateGearRequest gearRequest)
         {
             var gear = await _gearService.AddGearAsync(gearRequest);
             return CreatedAtAction(nameof(GetById), new { id = gear.Id }, gear);

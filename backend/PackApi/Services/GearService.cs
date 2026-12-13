@@ -41,14 +41,13 @@ namespace PackApi.Services
             
         }
 
-        public async Task<GearResponse> AddGearAsync(GearRequest gearRequest)
+        public async Task<GearResponse> AddGearAsync(CreateGearRequest gearRequest)
         {
             var gear = new Gear
             {
-                Id = gearRequest.Id,
                 OwnerId = gearRequest.OwnerId,
-                Name = gearRequest.Name,
-                Category = gearRequest.Category
+                Name = gearRequest.Name.Trim(),
+                Category = gearRequest.Category.Trim()
             };
 
             await _gearRepository.AddAsync(gear);
