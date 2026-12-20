@@ -1,6 +1,35 @@
-@PackWebapi_HostAddress = http://localhost:5214
+@auth = http://localhost:5214/api/auth
+@email = {{$processEnv PACK_HTTP_EMAIL}}
+@password = {{$processEnv PACK_HTTP_PASSWORD}}
 
-GET {{PackWebapi_HostAddress}}/weatherforecast/
-Accept: application/json
+### Use a shared cookie jar and run these requests in order.
+# @name anonymous
+GET {{auth}}/csrf
 
-###
+### Register once
+POST {{auth}}/register
+Content-Type: application/json
+X-CSRF-TOKEN: {{anonymous.response.body.$.token}}
+
+{ "email": "{{email}}", "password": "{{password}}" }
+
+### Sign in
+POST {{auth}}/login
+Content-Type: application/json
+X-CSRF-TOKEN: {{anonymous.response.body.$.token}}
+
+{ "email": "{{email}}", "password": "{{password}}" }
+
+### Current account
+GET {{auth}}/me
+
+### Refresh the token after sign-in
+# @name authenticated
+GET {{auth}}/csrf
+
+### Sign out
+POST {{auth}}/logout
+X-CSRF-TOKEN: {{authenticated.response.body.$.token}}
+
+### Expect 401
+GET {{auth}}/me

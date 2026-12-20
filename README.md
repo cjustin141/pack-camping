@@ -25,7 +25,28 @@ The frontend, backend, and supporting documentation will live in one monorepo.
 
 ## Status
 
-Planning stage. Features and technologies listed here describe the intended implementation, not completed functionality. Setup instructions will be added when the application is runnable.
+The API supports gear CRUD and cookie-based accounts. The React app currently supports gear CRUD. Gear is shared demo data accessible without authentication. Trip endpoints and account screens are planned.
+
+## Run the API locally
+
+Use the .NET 10 SDK, dotnet-ef 10 and PostgreSQL. Set `ConnectionStrings__DefaultConnection` in your local environment for the development database. Run from the repository root.
+
+```powershell
+dotnet ef database update --project backend/PackApi
+dotnet run --project backend/PackApi --launch-profile http
+```
+
+The development profile allows HTTP cookies on localhost port 5214. Other environments require HTTPS for cookies. The Vite proxy forwards `/api` to the development server.
+
+Use [PackApi.http](backend/PackApi/PackApi.http) with VS Code REST Client, cookie persistence enabled and local environment variables `PACK_HTTP_EMAIL` and `PACK_HTTP_PASSWORD`. Fetch a new CSRF token after signing in or out. See the [account contract](frontend/docs/PHASE_4.md#4a--accounts-api).
+
+## Run backend integration tests
+
+Set `PACK_TEST_POSTGRES` to a local PostgreSQL connection string with permission to create databases. The fixture replaces the database name with a random `pack_test_` name, applies migrations and removes that database after the tests.
+
+```powershell
+dotnet test backend/Pack.slnx
+```
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for requirements, milestones, and the stack and skills checklist.
 

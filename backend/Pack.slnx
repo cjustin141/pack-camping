@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PackApi.Tests/PackApi.Tests.csproj" />
+  <Project Path="PackApi/PackApi.csproj" />
+</Solution>
