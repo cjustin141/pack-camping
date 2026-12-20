@@ -1,6 +1,6 @@
 # Phase 4B — Trip management
 
-[All walkthroughs](README.md) · [Phase 4 plan](../../frontend/docs/PHASE_4.md)
+[All walkthroughs](README.md) · [Phase 4 plan](../PHASE_4.md)
 
 Alice creates a camping trip. Casey belongs to it and can read the details. Bob has an account but can't see the trip. How does the API tell them apart?
 

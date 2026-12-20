@@ -1,13 +1,13 @@
 # Phase 4 — Accounts and the first trip flow
 
-[Implementation plan](IMPLEMENTATION_PLAN.md) · [MVP requirements](../../PROJECT_PLAN.md) · [Frontend organization](ORGANIZATION.md)
+[Implementation plan](IMPLEMENTATION_PLAN.md) · [MVP requirements](../PROJECT_PLAN.md) · [Frontend organization](../frontend/docs/ORGANIZATION.md)
 
 The account and trip APIs (4A and 4B) are implemented and tested against PostgreSQL. React work begins in 4C.
 
 ## Scope and current gaps
 
-- [PackApi](../../backend/PackApi/Program.cs) registers Identity and the gear and trip services and repositories. [ApplicationDbContext](../../backend/PackApi/Data/ApplicationDbContext.cs) contains Identity, gear, trips and memberships. The AddTrips migration creates the two trip tables.
-- [App.tsx](../src/App.tsx) already sends visitors to `/trips`. Replace that placeholder and reuse the existing navigation, form controls and confirmation dialog.
+- [PackApi](../backend/PackApi/Program.cs) registers Identity and the gear and trip services and repositories. [ApplicationDbContext](../backend/PackApi/Data/ApplicationDbContext.cs) contains Identity, gear, trips and memberships. The AddTrips migration creates the two trip tables.
+- [App.tsx](../frontend/src/App.tsx) already sends visitors to `/trips`. Replace that placeholder and reuse the existing navigation, form controls and confirmation dialog.
 - Phase 5 adds invitations, joining, leaving, member management and itinerary rules. Use a seeded member in tests now. No membership UI or public join endpoint is needed here.
 - **Gear remains shared demo data.** The current API accepts a supplied owner ID and reads all gear. Keep gear ownership in Phase 6 as planned. Until then, label Gear as shared demo data and keep personal gear out of it. Before a multi-user release, enforce ownership on every gear operation and decide how to handle legacy rows with owner ID `0`.
 
@@ -25,7 +25,7 @@ Use ASP.NET Core Identity with integer user keys, unique normalized email addres
 
 - Require the antiforgery request token in `X-CSRF-TOKEN` on account and trip writes, including registration and login. Fetch a fresh token after the identity changes. Reject missing or invalid tokens with 400 before mutation.
 - Return 400 with field errors for invalid registration or duplicate email. Use the same 401 message for unknown email and incorrect password. Protected endpoints return 401 for missing or expired sessions without redirecting to HTML. Keep credentials, cookies and tokens out of logs.
-- Add an xUnit integration project with a separate PostgreSQL test database and independent cookie clients. Exercise the real account endpoints and migrations. Record sample requests in [PackApi.http](../../backend/PackApi/PackApi.http) using local variables for credentials.
+- Add an xUnit integration project with a separate PostgreSQL test database and independent cookie clients. Exercise the real account endpoints and migrations. Record sample requests in [PackApi.http](../backend/PackApi/PackApi.http) using local variables for credentials.
 
 ## 4B — Trip storage and API
 
@@ -68,10 +68,10 @@ Follow the existing controller, service and repository structure. Controllers ma
 
 ## 4C — Account screens and session state
 
-1. Extend [client.ts](../src/api/client.ts) to preserve HTTP status and field errors, attach antiforgery headers to relevant writes and support empty POST responses. Keep gear calls working. Add typed `api/auth.ts` and `api/trips.ts` modules.
+1. Extend [client.ts](../frontend/src/api/client.ts) to preserve HTTP status and field errors, attach antiforgery headers to relevant writes and support empty POST responses. Keep gear calls working. Add typed `api/auth.ts` and `api/trips.ts` modules.
 2. Add `/register` and `/login` under the existing router. After registration, prefill the email on sign-in. Show field errors, prevent double submission and offer a link between forms.
 3. Check `/me` before rendering protected routes. Show progress while pending and Retry on network failure. For a 401, send the visitor to sign-in and preserve only an internal trip URL for return. Default to `/trips`.
-4. Show email and Sign out in [AppLayout](../src/AppLayout.tsx). On logout or expiry, clear trip data and drafts, cancel outstanding reads and ignore late responses from the old session. A failed logout must show a retry action without claiming success.
+4. Show email and Sign out in [AppLayout](../frontend/src/AppLayout.tsx). On logout or expiry, clear trip data and drafts, cancel outstanding reads and ignore late responses from the old session. A failed logout must show a retry action without claiming success.
 
 ## 4D — Trip screens
 

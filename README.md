@@ -38,7 +38,7 @@ dotnet run --project backend/PackApi --launch-profile http
 
 The development profile allows HTTP cookies on localhost port 5214. Other environments require HTTPS for cookies. The Vite proxy forwards `/api` to the development server.
 
-Use [PackApi.http](backend/PackApi/PackApi.http) with VS Code REST Client, cookie persistence enabled and local environment variables `PACK_HTTP_EMAIL` and `PACK_HTTP_PASSWORD`. Fetch a new CSRF token after signing in or out. See the [account contract](frontend/docs/PHASE_4.md#4a--accounts-api).
+Use [PackApi.http](backend/PackApi/PackApi.http) with VS Code REST Client, cookie persistence enabled and local environment variables `PACK_HTTP_EMAIL` and `PACK_HTTP_PASSWORD`. Fetch a new CSRF token after signing in or out. See the [account contract](docs/PHASE_4.md#4a--accounts-api).
 
 ## Run backend integration tests
 
@@ -50,6 +50,6 @@ dotnet test backend/Pack.slnx
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for requirements, milestones, and the stack and skills checklist.
 
-Browse the [phase walkthroughs](docs/walkthrough/README.md) for explanations of how the code works and why we made each design decision.
+See the [implementation plan](docs/IMPLEMENTATION_PLAN.md) for phase checkpoints. Browse the [phase walkthroughs](docs/walkthrough/README.md) for explanations of how the code works and why we made each design decision.
 
 See [TODO.md](TODO.md) for future application improvements.

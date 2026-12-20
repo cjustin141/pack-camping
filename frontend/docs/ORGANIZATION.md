@@ -34,4 +34,4 @@ Add API functions and response types to a resource module under `api/`, such as 
 - Use `components/ui/` for shadcn/ui components. Add them from `frontend/` with `npx shadcn add <component>`. Keep page-specific forms and behavior with their page.
 - Consider `domains/` when substantial frontend business logic needs to be used independently of the pages.
 
-See the [frontend implementation plan](IMPLEMENTATION_PLAN.md) for the build phases and checkpoints.
+See the [implementation plan](../../docs/IMPLEMENTATION_PLAN.md) for the build phases and checkpoints.

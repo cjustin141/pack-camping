@@ -1,17 +1,17 @@
-# React frontend implementation plan
+# Pack Camping implementation plan
 
-Start with one gear screen that reads from the existing API. The React, TypeScript, and Vite scaffold is already in place. The current gear model has `id`, `ownerId`, `name`, and `category`. The personal catalog in the MVP also needs authenticated ownership, owned quantity, and optional notes. [Project plan](../../PROJECT_PLAN.md) · [Frontend scripts](../package.json) · [Gear controller](../../backend/PackApi/Controllers/GearController.cs) · [Gear response](../../backend/PackApi/DTOs/Gear/GearResponse.cs)
+This plan tracks the React frontend, ASP.NET Core API, and PostgreSQL database from the first gear screen through the shared trip and packing workflows. The current gear model has `id`, `ownerId`, `name`, and `category`. The personal catalog in the MVP also needs authenticated ownership, owned quantity, and optional notes. [Project plan](../PROJECT_PLAN.md) · [Frontend scripts](../frontend/package.json) · [Gear controller](../backend/PackApi/Controllers/GearController.cs) · [Gear response](../backend/PackApi/DTOs/Gear/GearResponse.cs)
 
 ## Phase 1 — Render a gear list
 
-Phase 1 built the **Gear** page using local sample objects. Each row displays the item's name and category and uses its ID as the React key. [GearPage.tsx](../src/pages/GearPage.tsx)
+Phase 1 built the **Gear** page using local sample objects. Each row displays the item's name and category and uses its ID as the React key. [GearPage.tsx](../frontend/src/pages/GearPage.tsx)
 
 - [x] Two items with the same name and different IDs both render.
 - [x] An empty array shows “Your gear list is empty.” The screen fits a 320 px browser viewport without horizontal scrolling.
 
 ## Phase 2 — Read from the API
 
-The Gear page calls `getGear` from the API service and renders loading, empty, and error states. The service requests `GET /api/gear` through the shared JSON client. Vite proxies `/api` to the local backend on port 5214. [Gear API](../src/api/gear.ts) · [Vite config](../vite.config.ts)
+The Gear page calls `getGear` from the API service and renders loading, empty, and error states. The service requests `GET /api/gear` through the shared JSON client. Vite proxies `/api` to the local backend on port 5214. [Gear API](../frontend/src/api/gear.ts) · [Vite config](../frontend/vite.config.ts)
 
 To run locally, configure the backend to use a migrated PostgreSQL database. Start it from the repo root with `dotnet run --project backend/PackApi --launch-profile http`. Run `npm run dev` from `frontend/` and open `/gear`.
 
