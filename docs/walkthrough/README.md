@@ -4,4 +4,5 @@ These notes follow the [implementation plan](../IMPLEMENTATION_PLAN.md). Each wa
 
 | Phase | Walkthrough | Concepts |
 | --- | --- | --- |
+| 4A | [Accounts and sign-in](phase-4a-accounts.md) | ASP.NET Core Identity, dependency injection, migrations, cookies, CSRF |
 | 4B | [Trip management](phase-4b-trip-management.md) | EF Core relationships, request handling, authorization, integration testing |
