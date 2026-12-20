@@ -34,7 +34,7 @@ Each gear row has **Edit** and **Delete** actions. Edit opens the form with the 
 Build and test the account and trip APIs before replacing the Trips placeholder. The [Phase 4 plan](PHASE_4.md) describes the proposed contracts, data model, screens, and acceptance tests. Complete these checkpoints in order.
 
 - [x] **4A — Accounts.** Register, sign in, restore a session, and sign out through the API. Verify protected requests and CSRF checks.
-- [ ] **4B — Trips.** Migrate PostgreSQL and verify create, list, detail, edit, and delete through direct API tests with an owner, a member, and an outsider.
+- [x] **4B — Trips.** Migrate PostgreSQL and verify create, list, detail, edit, and delete through direct API tests with an owner, a member, and an outsider.
 - [ ] **4C — Session UI.** Restore the signed-in user before showing trips. Handle expired sessions, sign-out, and account changes.
 - [ ] **4D — Trip UI.** Alice creates a trip, refreshes its URL, edits its dates, sees it move between sections, and confirms deletion.
 - [ ] **4E — Verification.** Before deletion, Bob opens Alice's URL in the same browser after switching accounts. No trip data appears, even briefly. Direct reads and writes fail. Run the full [acceptance checklist](PHASE_4.md#4e--acceptance-checklist).

@@ -28,9 +28,11 @@ public class AccountDatabase : WebApplicationFactory<Program>, IAsyncLifetime
         using var scope = Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         Assert.Equal(database, db.Database.GetDbConnection().Database);
-        await db.Database.MigrateAsync();
+        await PrepareDatabaseAsync(db);
         migrated = true;
     }
+
+    protected virtual Task PrepareDatabaseAsync(ApplicationDbContext db) => db.Database.MigrateAsync();
 
     async Task IAsyncLifetime.DisposeAsync()
     {

@@ -32,6 +32,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 builder.Services.AddScoped<IGearRepository, GearRepository>();
 builder.Services.AddScoped<IGearService, GearService>();
+builder.Services.AddScoped<TripRepository>();
+builder.Services.AddScoped<TripService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

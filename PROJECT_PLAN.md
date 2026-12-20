@@ -136,6 +136,8 @@ Check an item when you can explain the approach, implement it, and demonstrate i
 
 ### Learning approach
 
+At the end of each phase or subphase, give a brief walkthrough and save it in [docs/walkthrough/](docs/walkthrough/README.md). Add it to the index and link to the relevant code and tests.
+
 - [ ] Write down the expected behavior and sketch the data flow before implementing each feature.
 - [ ] Build one complete feature from database to UI before expanding scope.
 - [ ] Use assistance for explanations, reviews, and targeted debugging; be able to explain code before keeping it.

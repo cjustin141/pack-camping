@@ -25,7 +25,7 @@ The frontend, backend, and supporting documentation will live in one monorepo.
 
 ## Status
 
-The API supports gear CRUD and cookie-based accounts. The React app currently supports gear CRUD. Gear is shared demo data accessible without authentication. Trip endpoints and account screens are planned.
+The API supports gear CRUD, cookie-based accounts and participant-only trip CRUD. The React app currently supports gear CRUD. Gear is shared demo data accessible without authentication. Account and trip screens are planned.
 
 ## Run the API locally
 
@@ -49,5 +49,7 @@ dotnet test backend/Pack.slnx
 ```
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for requirements, milestones, and the stack and skills checklist.
+
+Browse the [phase walkthroughs](docs/walkthrough/README.md) for explanations of how the code works and why we made each design decision.
 
 See [TODO.md](TODO.md) for future application improvements.

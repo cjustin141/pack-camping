@@ -2,11 +2,11 @@
 
 [Implementation plan](IMPLEMENTATION_PLAN.md) · [MVP requirements](../../PROJECT_PLAN.md) · [Frontend organization](ORGANIZATION.md)
 
-The account API (4A) is implemented and tested against PostgreSQL. Complete the trip API (4B) before starting the React work.
+The account and trip APIs (4A and 4B) are implemented and tested against PostgreSQL. React work begins in 4C.
 
 ## Scope and current gaps
 
-- [PackApi](../../backend/PackApi/Program.cs) registers Identity and the gear service and repository. [ApplicationDbContext](../../backend/PackApi/Data/ApplicationDbContext.cs) contains Identity and gear. Add trips through a new migration, preserving existing accounts and gear rows.
+- [PackApi](../../backend/PackApi/Program.cs) registers Identity and the gear and trip services and repositories. [ApplicationDbContext](../../backend/PackApi/Data/ApplicationDbContext.cs) contains Identity, gear, trips and memberships. The AddTrips migration creates the two trip tables.
 - [App.tsx](../src/App.tsx) already sends visitors to `/trips`. Replace that placeholder and reuse the existing navigation, form controls and confirmation dialog.
 - Phase 5 adds invitations, joining, leaving, member management and itinerary rules. Use a seeded member in tests now. No membership UI or public join endpoint is needed here.
 - **Gear remains shared demo data.** The current API accepts a supplied owner ID and reads all gear. Keep gear ownership in Phase 6 as planned. Until then, label Gear as shared demo data and keep personal gear out of it. Before a multi-user release, enforce ownership on every gear operation and decide how to handle legacy rows with owner ID `0`.
@@ -101,11 +101,11 @@ Run direct API tests with valid bodies and antiforgery tokens so an unrelated va
 
 ### Backend integration tests
 
-- [ ] Migrate both an empty database and one with existing gear. Gear rows survive. Duplicate membership and reversed dates fail at the database level.
+- [x] Migrate both an empty database and one with existing gear. Gear rows survive. Duplicate membership and reversed dates fail at the database level.
 - [x] Register, reject duplicate email, reject invalid credentials, sign in, restore via `/me`, sign out and verify the client receives 401 on the next protected read.
-- [ ] Anonymous create returns 401 with a valid anonymous token. Missing and incorrect tokens block writes. A forged owner ID cannot assign or transfer a trip.
-- [ ] Follow the create Location and compare saved values. Test blank fields, missing or malformed dates, reversed dates, same-day trips and clearing notes on edit.
-- [ ] Exercise every matrix cell on independent fixtures. Verify denied writes leave the trip intact. Deletion removes memberships, leaves other trips intact and makes the old URL return 404.
+- [x] Anonymous create returns 401 with a valid anonymous token. Missing and incorrect tokens block writes. A forged owner ID cannot assign or transfer a trip.
+- [x] Follow the create Location and compare saved values. Test blank fields, missing or malformed dates, reversed dates, same-day trips and clearing notes on edit.
+- [x] Exercise every matrix cell on independent fixtures. Verify denied writes leave the trip intact. Deletion removes memberships, leaves other trips intact and makes the old URL return 404.
 
 ### Browser and component tests
 

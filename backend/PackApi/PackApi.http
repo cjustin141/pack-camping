@@ -27,6 +27,31 @@ GET {{auth}}/me
 # @name authenticated
 GET {{auth}}/csrf
 
+### Create a trip
+# @name createdTrip
+POST http://localhost:5214/api/trips
+Content-Type: application/json
+X-CSRF-TOKEN: {{authenticated.response.body.$.token}}
+
+{ "name": "Spring weekend", "destination": "Algonquin", "startDate": "2027-05-14", "endDate": "2027-05-16" }
+
+### My trips
+GET http://localhost:5214/api/trips
+
+### Trip detail
+GET {{createdTrip.response.headers.Location}}
+
+### Replace trip details
+PUT {{createdTrip.response.headers.Location}}
+Content-Type: application/json
+X-CSRF-TOKEN: {{authenticated.response.body.$.token}}
+
+{ "name": "Spring weekend", "destination": "Algonquin", "startDate": "2027-05-14", "endDate": "2027-05-17", "notes": "Extra night" }
+
+### Delete the example trip
+DELETE {{createdTrip.response.headers.Location}}
+X-CSRF-TOKEN: {{authenticated.response.body.$.token}}
+
 ### Sign out
 POST {{auth}}/logout
 X-CSRF-TOKEN: {{authenticated.response.body.$.token}}
